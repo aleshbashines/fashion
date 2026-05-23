@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SecureStyle Fashion Store</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial;
+    }
+
+    body{
+      background:#f5f5f5;
+    }
+
+    /* NAVBAR */
+
+    header{
+      background:black;
+      color:white;
+      padding:20px 50px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    header h1{
+      color:pink;
+      font-size:32px;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 15px;
+      font-size:18px;
+      cursor:pointer;
+    }
+
+    nav a:hover{
+      color:pink;
+    }
+
+    /* LOGIN PAGE */
+
+    #loginPage{
+      width:100%;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:url('https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .login-box{
+      width:400px;
+      background:white;
+      padding:40px;
+      border-radius:10px;
+      box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+    }
+
+    .login-box h2{
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    .login-box input{
+      width:100%;
+      padding:14px;
+      margin:10px 0;
+      border:1px solid #ccc;
+      border-radius:5px;
+    }
+
+    .login-box button{
+      width:100%;
+      padding:14px;
+      background:black;
+      color:white;
+      border:none;
+      cursor:pointer;
+      font-size:18px;
+      border-radius:5px;
+    }
+
+    .login-box button:hover{
+      background:pink;
+      color:black;
+    }
+
+    /* HOME PAGE */
+
+    #website{
+      display:none;
+    }
+
+    .hero{
+      height:90vh;
+      background:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      color:white;
+      text-align:center;
+    }
+
+    .hero h2{
+      font-size:60px;
+      background:rgba(0,0,0,0.5);
+      padding:15px 30px;
+      border-radius:10px;
+    }
+
+    .hero p{
+      font-size:24px;
+      margin-top:20px;
+      background:rgba(0,0,0,0.5);
+      padding:10px 20px;
+      border-radius:10px;
+    }
+
+    .shop-btn{
+      margin-top:25px;
+      padding:14px 30px;
+      background:pink;
+      border:none;
+      font-size:18px;
+      cursor:pointer;
+      border-radius:5px;
+      font-weight:bold;
+    }
+
+    /* PRODUCTS */
+
+    section{
+      padding:60px 40px;
+    }
+
+    .title{
+      text-align:center;
+      font-size:40px;
+      margin-bottom:40px;
+    }
+
+    .products{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:30px;
+    }
+
+    .card{
+      width:300px;
+      background:white;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card img{
+      width:100%;
+      height:350px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card h3{
+      margin-bottom:10px;
+    }
+
+    .price{
+      color:red;
+      font-size:24px;
+      margin:10px 0;
+    }
+
+    .card button{
+      width:100%;
+      padding:12px;
+      background:black;
+      color:white;
+      border:none;
+      cursor:pointer;
+      border-radius:5px;
+      font-size:16px;
+    }
+
+    .card button:hover{
+      background:pink;
+      color:black;
+    }
+
+    /* CART */
+
+    #cartPage{
+      display:none;
+      padding:40px;
+    }
+
+    .cart-box{
+      background:white;
+      padding:30px;
+      border-radius:10px;
+      max-width:900px;
+      margin:auto;
+    }
+
+    .cart-item{
+      display:flex;
+      justify-content:space-between;
+      border-bottom:1px solid #ccc;
+      padding:15px 0;
+    }
+
+    .buy-btn{
+      margin-top:20px;
+      width:100%;
+      padding:15px;
+      background:green;
+      color:white;
+      border:none;
+      cursor:pointer;
+      font-size:18px;
+      border-radius:5px;
+    }
+
+    /* BILL */
+
+    #billPage{
+      display:none;
+      padding:40px;
+    }
+
+    .bill-box{
+      background:white;
+      padding:30px;
+      border-radius:10px;
+      max-width:700px;
+      margin:auto;
+    }
+
+    .bill-box h2{
+      margin-bottom:20px;
+    }
+
+    .bill-item{
+      display:flex;
+      justify-content:space-between;
+      margin:15px 0;
+    }
+
+    footer{
+      background:black;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:50px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage">
+
+  <div class="login-box">
+
+    <h2>Admin Login</h2>
+
+    <input type="text" id="username" placeholder="Enter Username">
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+
+    <p id="error" style="color:red;text-align:center;margin-top:15px;"></p>
+
+  </div>
+
+</div>
+
+<!-- WEBSITE -->
+
+<div id="website">
+
+<header>
+
+  <h1>SecureStyle</h1>
+
+  <nav>
+
+    <a onclick="showHome()">Home</a>
+
+    <a onclick="showProducts()">Products</a>
+
+    <a onclick="showCart()">Cart</a>
+
+    <a onclick="logout()">Logout</a>
+
+  </nav>
+
+</header>
+
+<!-- HOME -->
+
+<div id="homePage">
+
+<section class="hero">
+
+  <h2>New Fashion Collection 2026</h2>
+
+  <p>Shop Premium Dresses Online</p>
+
+  <button class="shop-btn" onclick="showProducts()">Shop Now</button>
+
+</section>
+
+</div>
+
+<!-- PRODUCTS -->
+
+<div id="productsPage">
+
+<section>
+
+<h2 class="title">Trending Products</h2>
+
+<div class="products">
+
+  <div class="card">
+
+    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop">
+
+    <div class="card-content">
+
+      <h3>Black Stylish Dress</h3>
+
+      <p class="price">$50</p>
+
+      <p>Premium stylish black dress for parties.</p>
+
+      <br>
+
+      <button onclick="addToCart('Black Stylish Dress',50)">Add To Cart</button>
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop">
+
+    <div class="card-content">
+
+      <h3>Elegant Pink Dress</h3>
+
+      <p class="price">$70</p>
+
+      <p>Elegant pink dress for special occasions.</p>
+
+      <br>
+
+      <button onclick="addToCart('Elegant Pink Dress',70)">Add To Cart</button>
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop">
+
+    <div class="card-content">
+
+      <h3>Winter Fashion Coat</h3>
+
+      <p class="price">$120</p>
+
+      <p>Modern winter coat for trendy fashion lovers.</p>
+
+      <br>
+
+      <button onclick="addToCart('Winter Fashion Coat',120)">Add To Cart</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- CART -->
+
+<div id="cartPage">
+
+<div class="cart-box">
+
+<h2>Your Shopping Cart</h2>
+
+<br>
+
+<div id="cartItems"></div>
+
+<br>
+
+<h2 id="totalBill">Total: $0</h2>
+
+<button class="buy-btn" onclick="buyNow()">Buy Now</button>
+
+</div>
+
+</div>
+
+<!-- BILL -->
+
+<div id="billPage">
+
+<div class="bill-box">
+
+<h2>Purchase Bill</h2>
+
+<hr><br>
+
+<div id="billItems"></div>
+
+<br>
+
+<h2 id="finalBill"></h2>
+
+<br>
+
+<button class="buy-btn" onclick="printBill()">Print Bill</button>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>© 2026 SecureStyle Fashion Store</p>
+
+</footer>
+
+</div>
+
+<script>
+
+  let cart = [];
+  let total = 0;
+
+  // LOGIN
+
+  function login(){
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if(username == "admin@123" && password == "1234"){
+
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("website").style.display = "block";
+
+    }
+    else{
+
+      document.getElementById("error").innerHTML =
+      "Invalid Username or Password";
+
+    }
+
+  }
+
+  // SHOW HOME
+
+  function showHome(){
+
+    document.getElementById("homePage").style.display = "block";
+    document.getElementById("productsPage").style.display = "block";
+    document.getElementById("cartPage").style.display = "none";
+    document.getElementById("billPage").style.display = "none";
+
+  }
+
+  // SHOW PRODUCTS
+
+  function showProducts(){
+
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("productsPage").style.display = "block";
+    document.getElementById("cartPage").style.display = "none";
+    document.getElementById("billPage").style.display = "none";
+
+  }
+
+  // ADD TO CART
+
+  function addToCart(product,price){
+
+    cart.push({
+      product:product,
+      price:price
+    });
+
+    total += price;
+
+    alert(product + " Added To Cart");
+
+    updateCart();
+
+  }
+
+  // UPDATE CART
+
+  function updateCart(){
+
+    let cartItems = document.getElementById("cartItems");
+
+    cartItems.innerHTML = "";
+
+    cart.forEach((item)=>{
+
+      cartItems.innerHTML += `
+
+      <div class="cart-item">
+
+      <h3>${item.product}</h3>
+
+      <p>$${item.price}</p>
+
+      </div>
+
+      `;
+
+    });
+
+    document.getElementById("totalBill").innerHTML =
+    "Total: $" + total;
+
+  }
+
+  // SHOW CART
+
+  function showCart(){
+
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("productsPage").style.display = "none";
+    document.getElementById("cartPage").style.display = "block";
+    document.getElementById("billPage").style.display = "none";
+
+  }
+
+  // BUY NOW
+
+  function buyNow(){
+
+    document.getElementById("cartPage").style.display = "none";
+    document.getElementById("billPage").style.display = "block";
+
+    let billItems = document.getElementById("billItems");
+
+    billItems.innerHTML = "";
+
+    cart.forEach((item)=>{
+
+      billItems.innerHTML += `
+
+      <div class="bill-item">
+
+      <h3>${item.product}</h3>
+
+      <p>$${item.price}</p>
+
+      </div>
+
+      `;
+
+    });
+
+    document.getElementById("finalBill").innerHTML =
+    "Final Bill: $" + total;
+
+  }
+
+  // PRINT BILL
+
+  function printBill(){
+
+    window.print();
+
+  }
+
+  // LOGOUT
+
+  function logout(){
+
+    location.reload();
+
+  }
+
+</script>
+
+</body>
+</html>
